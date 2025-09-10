@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SAMS-PE QR Scanner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome for camera icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #232b36;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .center-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .scanner-card {
+            background: #2c3440;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            padding: 2.5rem 2rem 1.5rem 2rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .scanner-card h1 {
+            color: #fff;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .scanner-card p {
+            color: #bfc9d1;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+        .scanner-frame {
+            background: #232b36;
+            border: 3px solid #4b5563;
+            border-radius: 16px;
+            width: 260px;
+            height: 260px;
+            margin: 0 auto 1.2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .scanner-frame .fa-camera {
+            color: #4b5563;
+            font-size: 3.5rem;
+        }
+        #video {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            object-fit: cover;
+            display: none;
+        }
+        .scanner-card .info {
+            color: #bfc9d1;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+        .scanner-card .back-link {
+            color: #EF64AC;
+            font-size: 0.95rem;
+            text-decoration: underline;
+            cursor: pointer;
+            display: block;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="center-container">
+        <div class="scanner-card">
+            <h1>SAMS-PE</h1>
+            <p>Scan your QR Code to record your attendance.</p>
+            <div class="scanner-frame" id="scanner-frame">
+                <i class="fa-solid fa-camera"></i>
+                <video id="video"></video>
+            </div>
+            <div class="info">Point your camera at the QR code provided by your teacher.</div>
+            <span class="back-link" onclick="window.location.href='index.html'">Back to Admin Login</span>
+            <div id="scan-status" style="margin-top:1rem;color:#EF64AC;font-weight:600;"></div>
+        </div>
+    </div>
+    <script src="https://rawgit.com/schmich/instascan-builds/master/instascan.min.js"></script>
+    <script src="qrscan.js"></script>
+    <script>
+        // Show video when camera is ready
+        Instascan.Camera.getCameras().then(function (cameras) {
+            if (cameras.length > 0) {
+                document.querySelector('.fa-camera').style.display = 'none';
+                document.getElementById('video').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>000

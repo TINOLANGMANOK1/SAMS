@@ -1,0 +1,291 @@
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 60% 40%, #faedf4 0%, #EF64AC 100%);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.center-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-link {
+    transition: all 0.2s ease-in-out;
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+    background-color: #EF64AC; /* New Pink Color */
+    color: white;
+}
+
+/* Hide all pages by default */
+.page {
+    display: none;
+}
+
+/* Show the active page */
+.page.active {
+    display: block;
+}
+
+.modal {
+    display: none; /* Hidden by default */
+}
+
+.login-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    padding: 2.5rem 2rem;
+    max-width: 400px; /* Increased from 350px */
+    width: 100%;
+    text-align: center;
+}
+
+.login-card h1 {
+    color: #EF64AC;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.login-card p {
+    color: #888;
+    margin-bottom: 2rem;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #eaf0ff; /* Light blue background for better contrast */
+    box-sizing: border-box; /* Ensures same sizing as buttons */
+}
+
+.login-card button {
+    width: 100%;
+    padding: 0.75rem;
+    background: #EF64AC;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 0.7rem;
+    transition: background 0.2s;
+}
+
+.login-card button.signup-btn {
+    background: #fff;
+    color: #EF64AC;
+    border: 2px solid #EF64AC;
+    margin-bottom: 0.7rem;
+}
+
+.login-card button.signup-btn:hover {
+    background: #EF64AC;
+    color: #fff;
+}
+
+.login-card button:hover {
+    background: #d94e97;
+}
+
+.login-card .scan-link {
+    color: #EF64AC;
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+/* Modal styles */
+#signup-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.2);
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+}
+
+#signup-modal .modal-content {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    padding: 2rem;
+    max-width: 400px; /* Increased from 350px */
+    width: 100%;
+    text-align: center;
+}
+
+#signup-modal input {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #f7f7f7;
+}
+
+#signup-modal button {
+    width: 100%;
+    padding: 0.75rem;
+    background: #EF64AC;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 0.7rem;
+    transition: background 0.2s;
+}
+
+#signup-modal button.cancel-btn {
+    background: #fff;
+    color: #EF64AC;
+    border: 2px solid #EF64AC;
+}
+
+#signup-modal button.cancel-btn:hover {
+    background: #EF64AC;
+    color: #fff;
+}
+
+.form-container {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    padding: 2.5rem 2rem;
+    max-width: 370px;
+    width: 100%;
+    text-align: center;
+}
+
+.form-container h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #EF64AC;
+}
+
+.tab-group {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 0.7rem 0;
+    border: none;
+    border-radius: 20px 20px 0 0;
+    background: #f3f6fa;
+    color: #EF64AC;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.tab-btn.active {
+    background: linear-gradient(90deg, #EF64AC 60%, #faedf4 100%);
+    color: #fff;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.form-container input {
+    width: 100%;
+    box-sizing: border-box;
+    display: block;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: #faedf4;
+    border: none;
+    outline: none;
+    color: #333;
+    /* Match button height and style */
+}
+
+.form-container button.submit-btn {
+    width: 100%;
+    box-sizing: border-box;
+    display: block;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #EF64AC 60%, #faedf4 100%);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.form-container button.submit-btn:hover {
+    background: linear-gradient(90deg, #faedf4 60%, #EF64AC 100%);
+    color: #EF64AC;
+}
+
+.form-container .bottom-text {
+    font-size: 1rem;
+    color: #333;
+    margin-top: 0.5rem;
+}
+
+.form-container .bottom-text a {
+    color: #EF64AC;
+    text-decoration: underline;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+form input,
+form button.submit-btn {
+    width: 100%;
+    box-sizing: border-box;
+    display: block;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+    .form-container {
+        padding: 1.2rem 0.5rem;
+        max-width: 100%;
+        border-radius: 12px;
+    }
+    .form-container h2 {
+        font-size: 1.3rem;
+    }
+    .tab-btn {
+        font-size: 0.95rem;
+        padding: 0.6rem 0;
+    }
+    .form-container input,
+    .form-container button.submit-btn {
+        font-size: 0.95rem;
+        padding: 0.6rem;
+    }
+}
